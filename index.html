@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>html,body{background:#160a24}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Nehal</title>
+<meta name="description" content="A little surprise made with love, just for Nehal.">
+<style>html,body{background:#160a24}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oranienbaum&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Poppins:wght@300;400;500;600&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="aurora"><span></span><span></span><span></span></div>
+<div class="sky" aria-hidden="true"><div class="moon"></div><div class="stars" id="stars"></div><div class="shooting s-a"></div><div class="shooting s-b"></div></div>
+<canvas id="hearts-canvas"></canvas>
+<div class="fairy-lights" aria-hidden="true"></div>
+
+<!-- Intro overlay: browsers only allow music after a tap -->
+<div id="intro">
+  <div class="intro-collage" id="intro-slides">
+    <img src="assets/intro.jpg" alt="">
+    <img src="assets/intro2.jpg" alt="">
+    <img src="assets/intro3.jpg" alt="">
+    <img src="assets/intro4.jpg" alt="">
+    <img src="assets/intro5.jpg" alt="">
+  </div>
+    <div class="intro-deco" aria-hidden="true">
+    <span class="d-heart h1">&#10084;</span><span class="d-heart h2">&#10084;</span>
+    <span class="d-heart h3">&#10084;</span><span class="d-heart h4">&#10084;</span>
+    <span class="d-heart h5">&#10084;</span><span class="d-star s1">&#10022;</span>
+    <span class="d-star s2">&#10022;</span><span class="d-star s3">&#10022;</span>
+    <span class="d-star s4">&#10022;</span><span class="d-orb o1"></span>
+    <span class="d-orb o2"></span><span class="d-orb o3"></span>
+  </div>
+  <div class="intro-card">
+    <div class="intro-heart">&#10084;</div>
+    <p class="intro-small">A little surprise, made with love</p>
+    <h1 class="from-to">From Ali<br><span>to Nehal</span></h1>
+    <button id="open-btn">Open your surprise</button>
+    <p class="intro-hint">Sound on, beautiful</p>
+  </div>
+</div>
+
+<audio id="song" src="assets/music.mp3" loop preload="auto"></audio>
+<button id="music-toggle" class="hidden" aria-label="Toggle music">&#9835;</button>
+
+<main id="site" class="hidden">
+
+  <section class="hero">
+    <div class="hero-photo">
+      <img src="assets/photos/5.jpg" alt="Nehal as a little girl">
+      <div class="hero-photo-ribbon">Happy Birthday Nehal</div>
+      <span class="confetti c1"></span><span class="confetti c2"></span><span class="confetti c3"></span>
+      <span class="confetti c4"></span><span class="confetti c5"></span><span class="confetti c6"></span>
+    </div>
+
+    <p class="hero-kicker">Today is all about you</p>
+    <h1>Happy Birthday,<br><span class="script">Nehal</span></h1>
+    <p class="hero-sub" id="typewriter"></p>
+    <a class="scroll-cue" href="#album">Scroll for your memories &#8595;</a>
+  </section>
+
+  <section id="album" class="album-section">
+    <h2>Our Album</h2>
+    <p class="section-sub">Flip through the moments I never want to forget</p>
+    <div class="album-stage">
+    <div class="album-cover" id="album-cover">
+      <div class="ribbon-v"></div><div class="ribbon-h"></div>
+      <div class="bow"><span></span><span></span><i></i></div>
+      <p class="cover-title">Our Album</p>
+      <p class="cover-sub">Tap the ribbon to open, Nehal</p>
+    </div>
+    <div class="polaroid" id="polaroid">
+      <img id="album-img" alt="A memory with Nehal">
+      <p class="polaroid-caption" id="album-caption"></p>
+      <div class="album-message hidden" id="album-message">Every picture here is a piece of my heart.<br>Happy birthday, my love.<br><span>Forever yours</span></div>
+    </div>
+    </div>
+    <div class="book-controls">
+      <button id="prev-btn">&#8592; Previous</button>
+      <span id="page-indicator"></span>
+      <button id="next-btn">Next &#8594;</button>
+    </div>
+    <div class="thumbs" id="thumbs"></div>
+  </section>
+
+  <section class="reasons">
+    <h2>Why You</h2>
+    <div class="cards">
+      <div class="card"><span class="card-heart">&#10084;</span><h3>Your smile</h3><p>It fixes days you do not even know were broken.</p></div>
+      <div class="card"><span class="card-heart">&#10084;</span><h3>Your heart</h3><p>The kindest place I have ever been lucky enough to know.</p></div>
+      <div class="card"><span class="card-heart">&#10084;</span><h3>Your laugh</h3><p>My favourite sound in the whole world, on repeat forever.</p></div>
+      <div class="card"><span class="card-heart">&#10084;</span><h3>Simply you</h3><p>Every version of my future has you in it, Nehal.</p></div>
+    </div>
+  </section>
+
+
+  <section class="cake-section">
+    <h2>Make a Wish, Nehal</h2>
+    <p class="section-sub">Tap each candle to blow it out, then make your wish</p>
+    <div class="cake" id="cake">
+      <div class="candles" id="candles"></div>
+      <div class="tier tier-top"></div>
+      <div class="tier tier-mid"></div>
+      <div class="tier tier-base"></div>
+      <div class="plate"></div>
+    </div>
+    <p class="wish-msg" id="wish-msg"></p>
+  </section>
+
+  <section class="balloons-section">
+    <h2>Pop the Balloons</h2>
+    <p class="section-sub">Every balloon hides a wish for your new year</p>
+    <div class="balloons" id="balloons"></div>
+    <p class="wish-msg" id="balloon-msg"></p>
+  </section>
+
+  <section class="envelopes-section">
+    <h2>Open When...</h2>
+    <p class="section-sub">Little letters for whenever you need them</p>
+    <div class="envelopes" id="envelopes"></div>
+  </section>
+
+  <section class="letter">
+    <div class="letter-card">
+      <h2 class="script">My dearest Nehal,</h2>
+      <p>On your birthday, I just want you to know that loving you is the easiest and best thing that has ever happened to me. Thank you for every laugh, every late-night talk, and every ordinary day you turned into something I will remember forever.</p>
+      <p>I hope this year gives you back even a little of the happiness you give me every single day. Happy birthday, my love. Today, tomorrow, and always, I choose you.</p>
+      <p class="sign-off">Forever yours &#10084;</p>
+      <button id="burst-btn">Tap for hearts</button>
+    </div>
+  </section>
+
+
+
+  <section class="scratch-section">
+    <h2>A Secret For You</h2>
+    <p class="section-sub">Scratch the card with your finger, Nehal</p>
+    <div class="scratch-wrap">
+      <p class="scratch-secret">You are the best thing that ever happened to me.<br>I love you, today and every day after.</p>
+      <canvas id="scratch" width="640" height="300"></canvas>
+    </div>
+  </section>
+
+  <section class="jar-section">
+    <h2>The Love Jar</h2>
+    <p class="section-sub">Tap the jar whenever you need a little reminder</p>
+    <button class="jar" id="jar" aria-label="Open a love note">&#10084;</button>
+    <p class="wish-msg" id="jar-msg"></p>
+  </section>
+
+  <section class="countdown-section">
+    <h2>Until Your Next Birthday</h2>
+    <p class="section-sub">Every second with you counts</p>
+    <div class="countdown" id="countdown"></div>
+  </section>
+
+
+  <section class="wheel-section">
+    <h2>Spin For A Prize</h2>
+    <p class="section-sub">Whatever it lands on, I owe you, Nehal</p>
+    <div class="wheel-wrap">
+      <div class="wheel-pointer"></div>
+      <div class="wheel" id="wheel"></div>
+      <button class="wheel-btn" id="spin-btn">Spin</button>
+    </div>
+    <p class="wish-msg" id="wheel-msg"></p>
+  </section>
+
+  <section class="timeline-section">
+    <h2>Our Story</h2>
+    <p class="section-sub">Every chapter with you is my favourite</p>
+    <div class="timeline">
+      <div class="t-item"><span>&#10084;</span><h3>The first hello</h3><p>The day my whole world quietly changed.</p></div>
+      <div class="t-item"><span>&#10084;</span><h3>Endless calls</h3><p>Hours that felt like minutes, every single time.</p></div>
+      <div class="t-item"><span>&#10084;</span><h3>Side by side</h3><p>Every ordinary place became a memory with you.</p></div>
+      <div class="t-item"><span>&#10084;</span><h3>Today</h3><p>Your birthday, and I get to celebrate the best person I know.</p></div>
+      <div class="t-item"><span>&#10084;</span><h3>Forever</h3><p>Every chapter after this one has you in it.</p></div>
+    </div>
+  </section>
+
+  <section class="gift-section">
+    <h2>One Last Surprise</h2>
+    <p class="section-sub">Tap the gift, Nehal</p>
+    <button class="gift" id="gift" aria-label="Open your gift"><span class="gift-lid"></span><span class="gift-box"></span></button>
+    <p class="wish-msg" id="gift-msg"></p>
+  </section>
+
+  <footer>Made with all my heart, for Nehal</footer>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

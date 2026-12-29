@@ -1,0 +1,588 @@
+:root{
+  --plum:#1d0b1e; --plum-2:#2c1030; --rose:#ff5c8a; --rose-soft:#ffb3c9;
+  --gold:#f3c98b; --cream:#fff6f1; --ink:#3a1430;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Poppins',sans-serif;color:var(--cream);overflow-x:hidden;
+  background:
+    radial-gradient(900px 600px at 15% 0%,rgba(255,92,138,.28),transparent 60%),
+    radial-gradient(800px 600px at 90% 30%,rgba(243,201,139,.16),transparent 60%),
+    linear-gradient(180deg,var(--plum),var(--plum-2) 55%,var(--plum));
+  min-height:100vh;
+}
+#hearts-canvas{position:fixed;inset:0;pointer-events:none;z-index:1}
+.hidden{display:none!important}
+h1,h2{font-family:'Playfair Display',serif}
+.script{font-family:'Dancing Script',cursive;color:var(--rose-soft)}
+
+/* ---------- intro ---------- */
+#intro{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(700px 500px at 50% 40%,rgba(255,92,138,.25),transparent 65%),var(--plum);
+  transition:opacity .8s ease}
+#intro.fade{opacity:0;pointer-events:none}
+.intro-card{text-align:center;padding:2rem;animation:rise 1s ease both}
+.intro-heart{font-size:3.4rem;color:var(--rose);animation:beat 1.3s ease-in-out infinite;
+  text-shadow:0 0 34px rgba(255,92,138,.75)}
+.intro-small{letter-spacing:.28em;text-transform:uppercase;font-size:.72rem;color:var(--gold);margin:1rem 0 .4rem}
+.intro-card h1{font-size:clamp(2.6rem,9vw,4.4rem);font-weight:700}
+#open-btn,#burst-btn{margin-top:1.6rem;border:none;cursor:pointer;color:#fff;font-family:inherit;
+  font-size:1rem;font-weight:600;padding:.95rem 2.2rem;border-radius:999px;
+  background:linear-gradient(135deg,var(--rose),#ff8fab);
+  box-shadow:0 12px 34px rgba(255,92,138,.45);transition:transform .25s ease,box-shadow .25s ease}
+#open-btn:hover,#burst-btn:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 18px 42px rgba(255,92,138,.55)}
+.intro-hint{margin-top:1rem;font-size:.8rem;color:rgba(255,246,241,.6)}
+@keyframes beat{0%,100%{transform:scale(1)}25%{transform:scale(1.16)}45%{transform:scale(1.05)}}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+
+/* ---------- music toggle ---------- */
+#music-toggle{position:fixed;right:1.1rem;bottom:1.1rem;z-index:9;width:52px;height:52px;border:none;
+  border-radius:50%;cursor:pointer;font-size:1.3rem;color:#fff;
+  background:linear-gradient(135deg,var(--rose),#ff8fab);box-shadow:0 10px 28px rgba(255,92,138,.5)}
+#music-toggle.muted{filter:grayscale(.8);opacity:.65}
+
+/* ---------- layout ---------- */
+main{position:relative;z-index:2}
+section{padding:6rem 1.4rem;text-align:center;max-width:1080px;margin:0 auto}
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.hero-kicker{letter-spacing:.3em;text-transform:uppercase;font-size:.75rem;color:var(--gold)}
+.hero h1{font-size:clamp(2.9rem,10vw,5.6rem);line-height:1.08;margin:1rem 0}
+.hero h1 .script{font-size:1.22em}
+.hero-sub{min-height:1.8em;font-size:clamp(1rem,3.4vw,1.25rem);font-weight:300;color:rgba(255,246,241,.88)}
+.hero-sub::after{content:'|';color:var(--rose);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.scroll-cue{margin-top:2.6rem;color:var(--rose-soft);text-decoration:none;font-size:.9rem;
+  border:1px solid rgba(255,179,201,.45);padding:.7rem 1.5rem;border-radius:999px;transition:.3s}
+.scroll-cue:hover{background:rgba(255,92,138,.16)}
+h2{font-size:clamp(2rem,6vw,3rem);margin-bottom:.6rem}
+.section-sub{color:rgba(255,246,241,.72);font-weight:300;margin-bottom:2.6rem}
+
+/* ---------- flip album ---------- */
+.book-wrap{display:flex;justify-content:center;perspective:1800px}
+.book{position:relative;width:min(760px,95vw);aspect-ratio:4/3.4;filter:drop-shadow(0 34px 50px rgba(0,0,0,.45))}
+.page{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;
+  transition:transform .95s cubic-bezier(.4,.1,.2,1);cursor:pointer}
+.page.flipped{transform:rotateY(-180deg)}
+.page-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;overflow:hidden;
+  background:#fff;padding:14px 14px 54px;box-shadow:0 24px 55px rgba(0,0,0,.5)}
+.page-face img{width:100%;height:100%;object-fit:contain;border-radius:8px;display:block;background:linear-gradient(160deg,#ffe0ea,#fff0f4)}
+.page-face .placeholder{width:100%;height:100%;border-radius:8px;display:flex;align-items:center;
+  justify-content:center;text-align:center;padding:1rem;color:#fff;font-family:'Dancing Script',cursive;
+  font-size:1.7rem;background:linear-gradient(150deg,#ff8fab,#c9184a)}
+.page-face figcaption{position:absolute;left:0;right:0;bottom:12px;color:var(--ink);
+  font-family:'Dancing Script',cursive;font-size:1.45rem}
+.page-back{transform:rotateY(180deg);background:linear-gradient(150deg,#fff0f4,#ffe0ea);
+  display:flex;align-items:center;justify-content:center}
+.page-back span{font-size:2.6rem;color:var(--rose);opacity:.55}
+.book-controls{margin-top:1.8rem;display:flex;gap:1rem;align-items:center;justify-content:center}
+.book-controls button{border:1px solid rgba(255,179,201,.5);background:rgba(255,92,138,.12);color:var(--cream);
+  font-family:inherit;padding:.65rem 1.4rem;border-radius:999px;cursor:pointer;transition:.3s}
+.book-controls button:hover:not(:disabled){background:rgba(255,92,138,.3)}
+.book-controls button:disabled{opacity:.35;cursor:default}
+#page-indicator{font-size:.85rem;color:rgba(255,246,241,.7);min-width:64px}
+
+/* ---------- cards & letter ---------- */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1.2rem;margin-top:2.4rem}
+.card{background:rgba(255,255,255,.06);border:1px solid rgba(255,179,201,.22);border-radius:20px;
+  padding:2rem 1.4rem;backdrop-filter:blur(8px);transition:transform .35s ease,background .35s ease}
+.card:hover{transform:translateY(-7px);background:rgba(255,92,138,.13)}
+.card-heart{font-size:1.7rem;color:var(--rose)}
+.card h3{font-family:'Playfair Display',serif;margin:.7rem 0 .5rem;font-size:1.3rem}
+.card p{font-weight:300;color:rgba(255,246,241,.82);line-height:1.65}
+.letter-card{max-width:720px;margin:0 auto;background:linear-gradient(165deg,#fff8f3,#ffeef4);
+  color:var(--ink);border-radius:24px;padding:3rem 2.4rem;box-shadow:0 30px 70px rgba(0,0,0,.45);text-align:left}
+.letter-card h2{color:#c9184a;font-size:2.4rem}
+.letter-card p{margin-top:1.1rem;line-height:1.85;font-weight:300}
+.sign-off{font-family:'Dancing Script',cursive;font-size:1.7rem;color:#c9184a}
+#burst-btn{display:block;margin:1.8rem auto 0}
+footer{padding:2.4rem 1rem 3.4rem;text-align:center;color:rgba(255,246,241,.55);
+  font-family:'Dancing Script',cursive;font-size:1.35rem}
+@media (max-width:560px){section{padding:4.2rem 1.1rem}.letter-card{padding:2.2rem 1.5rem}}
+
+/* ---------- cake ---------- */
+.cake{position:relative;width:320px;margin:7.5rem auto 0;filter:drop-shadow(0 26px 34px rgba(0,0,0,.5))}
+.candles{position:absolute;top:-58px;left:0;right:0;display:flex;justify-content:center;gap:34px;z-index:3}
+.candle{width:10px;height:52px;border-radius:4px;cursor:pointer;position:relative;
+  background:repeating-linear-gradient(45deg,#fff 0 6px,var(--rose) 6px 12px)}
+.candle::before{content:'';position:absolute;top:-20px;left:50%;width:14px;height:20px;
+  transform:translateX(-50%);border-radius:50% 50% 50% 50%/62% 62% 38% 38%;
+  background:radial-gradient(circle at 50% 75%,#fff7cc,#ffb703 55%,#fb8500);
+  box-shadow:0 0 22px 8px rgba(255,183,3,.55);animation:flicker .28s ease-in-out infinite alternate;
+  transition:opacity .3s,transform .3s}
+.candle.out::before{opacity:0;transform:translateX(-50%) scale(.2)}
+@keyframes flicker{from{transform:translateX(-50%) scale(1) rotate(-3deg)}to{transform:translateX(-50%) scale(1.12) rotate(3deg)}}
+.tier{margin:0 auto;border-radius:14px;position:relative}
+.tier::before{content:'';position:absolute;top:0;left:0;right:0;height:20px;border-radius:14px 14px 50% 50%;
+  background:#fff0f4}
+.tier-top{width:170px;height:64px;background:linear-gradient(180deg,#ff8fab,#ff5c8a)}
+.tier-mid{width:230px;height:72px;background:linear-gradient(180deg,#c9184a,#a4133c)}
+.tier-base{width:290px;height:80px;background:linear-gradient(180deg,#800f2f,#590d22)}
+.plate{width:330px;height:16px;margin:6px auto 0;border-radius:50%;background:rgba(255,246,241,.25)}
+.wish-msg{min-height:1.9em;margin-top:1.6rem;font-family:'Dancing Script',cursive;
+  font-size:1.7rem;color:var(--rose-soft)}
+/* ---------- balloons ---------- */
+.balloons{display:flex;flex-wrap:wrap;gap:1.4rem;justify-content:center;margin-top:1rem}
+.balloon{width:92px;height:116px;border:none;cursor:pointer;position:relative;color:#fff;
+  font-family:'Dancing Script',cursive;font-size:1.5rem;border-radius:50% 50% 50% 50%/56% 56% 44% 44%;
+  animation:float 3.4s ease-in-out infinite;transition:transform .18s,opacity .3s}
+.balloon::after{content:'';position:absolute;bottom:-26px;left:50%;width:1px;height:28px;
+  background:rgba(255,246,241,.5)}
+.balloon:nth-child(odd){animation-delay:.7s}
+.balloon.popped{transform:scale(1.7);opacity:0;pointer-events:none}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-16px) rotate(2deg)}}
+/* ---------- envelopes ---------- */
+.envelopes{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.2rem;margin-top:1rem}
+.envelope{border:1px solid rgba(255,179,201,.3);border-radius:18px;cursor:pointer;text-align:left;
+  background:linear-gradient(160deg,rgba(255,92,138,.2),rgba(255,255,255,.05));color:var(--cream);
+  font-family:inherit;padding:1.6rem;transition:transform .3s,background .3s}
+.envelope:hover{transform:translateY(-5px)}
+.envelope h3{font-family:'Playfair Display',serif;font-size:1.15rem}
+.envelope p{max-height:0;overflow:hidden;opacity:0;transition:.55s ease;font-weight:300;line-height:1.7}
+.envelope.open p{max-height:220px;opacity:1;margin-top:.9rem}
+.envelope .seal{float:right;color:var(--rose);font-size:1.3rem}
+
+/* ---------- animated aurora background ---------- */
+.aurora{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.aurora span{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;mix-blend-mode:screen}
+.aurora span:nth-child(1){width:55vw;height:55vw;left:-12vw;top:-18vw;background:#ff5c8a;animation:drift1 16s ease-in-out infinite alternate}
+.aurora span:nth-child(2){width:46vw;height:46vw;right:-14vw;top:22vh;background:#b565d8;animation:drift2 20s ease-in-out infinite alternate}
+.aurora span:nth-child(3){width:40vw;height:40vw;left:22vw;bottom:-20vw;background:#f3c98b;opacity:.35;animation:drift1 24s ease-in-out infinite alternate-reverse}
+@keyframes drift1{to{transform:translate(9vw,7vh) scale(1.18)}}
+@keyframes drift2{to{transform:translate(-8vw,10vh) scale(.85)}}
+.fairy-lights{position:fixed;top:0;left:0;right:0;height:54px;z-index:3;pointer-events:none;
+  background-image:radial-gradient(circle at 10px 22px,#ffe9a8 3.5px,rgba(255,233,168,.25) 8px,transparent 12px),
+  radial-gradient(circle at 42px 34px,#ffb3c9 3.5px,rgba(255,179,201,.25) 8px,transparent 12px);
+  background-size:64px 54px;background-repeat:repeat-x;animation:twinkle 1.6s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.55}to{opacity:1}}
+/* ---------- prettier cake ---------- */
+.tier{box-shadow:inset 0 -14px 22px rgba(0,0,0,.28),inset 0 8px 14px rgba(255,255,255,.22)}
+.tier::after{content:'\2764  \2764  \2764  \2764  \2764';position:absolute;inset:auto 0 12px 0;
+  text-align:center;color:rgba(255,255,255,.75);font-size:.85rem;letter-spacing:.5em}
+.tier-top{background:linear-gradient(180deg,#ffb3c9,#ff7096)}
+.tier-mid{background:linear-gradient(180deg,#ff5c8a,#d81159)}
+.tier-base{background:linear-gradient(180deg,#a4133c,#590d22)}
+.cake-section .section-sub{margin-bottom:0}
+/* ---------- album thumbs ---------- */
+.thumbs{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-top:1.2rem}
+.thumbs img{width:62px;height:62px;object-fit:cover;border-radius:10px;cursor:pointer;
+  border:2px solid transparent;opacity:.65;transition:.3s}
+.thumbs img:hover{opacity:1;transform:translateY(-3px)}
+.thumbs img.active{border-color:var(--rose);opacity:1}
+.page-face{transform:rotate(-.6deg)}
+/* ---------- jar, countdown, gift ---------- */
+.jar{width:150px;height:170px;border:none;cursor:pointer;font-size:3.2rem;color:var(--rose);
+  border-radius:26px 26px 38px 38px;background:linear-gradient(165deg,rgba(255,255,255,.32),rgba(255,179,201,.14));
+  border:2px solid rgba(255,255,255,.45);backdrop-filter:blur(6px);transition:transform .25s;
+  box-shadow:inset 0 -26px 34px rgba(255,92,138,.35),0 22px 44px rgba(0,0,0,.4)}
+.jar:hover{transform:rotate(-3deg) scale(1.04)}
+.countdown{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.countdown div{background:rgba(255,255,255,.07);border:1px solid rgba(255,179,201,.28);
+  border-radius:18px;padding:1.1rem 1.3rem;min-width:92px;backdrop-filter:blur(8px)}
+.countdown b{display:block;font-family:'Playfair Display',serif;font-size:2.1rem;color:var(--rose-soft)}
+.countdown span{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,246,241,.65)}
+.gift{position:relative;width:170px;height:170px;border:none;background:none;cursor:pointer;animation:float 3s ease-in-out infinite}
+.gift-box{position:absolute;left:15px;right:15px;bottom:0;height:118px;border-radius:12px;
+  background:linear-gradient(160deg,#ff5c8a,#c9184a);box-shadow:0 24px 44px rgba(0,0,0,.45)}
+.gift-box::before{content:'';position:absolute;top:0;bottom:0;left:50%;width:30px;transform:translateX(-50%);
+  background:linear-gradient(180deg,#ffe9a8,#f3c98b)}
+.gift-lid{position:absolute;left:0;right:0;bottom:112px;height:40px;border-radius:12px;z-index:2;
+  background:linear-gradient(160deg,#ff8fab,#ff5c8a);transition:transform .7s cubic-bezier(.3,1.4,.4,1)}
+.gift-lid::before{content:'';position:absolute;top:0;bottom:0;left:50%;width:30px;transform:translateX(-50%);
+  background:linear-gradient(180deg,#ffe9a8,#f3c98b)}
+.gift.open .gift-lid{transform:translateY(-86px) rotate(-24deg)}
+
+/* ---------- v4 fixes: nothing covers the words ---------- */
+.fairy-lights{display:none}
+.aurora span{opacity:.32}
+#hearts-canvas{z-index:0}
+main{z-index:2}
+section h2,section .section-sub,.hero-kicker,.hero-sub{text-shadow:0 2px 18px rgba(0,0,0,.65)}
+.hero h1 .script{animation:glow 2.6s ease-in-out infinite alternate}
+@keyframes glow{from{text-shadow:0 0 12px rgba(255,92,138,.45)}to{text-shadow:0 0 34px rgba(255,92,138,.95),0 0 70px rgba(255,143,171,.6)}}
+/* ---------- reliable polaroid album ---------- */
+.polaroid{width:min(680px,94vw);margin:0 auto;background:#fff;border-radius:16px;
+  padding:16px 16px 8px;box-shadow:0 34px 70px rgba(0,0,0,.55);transform:rotate(-1deg)}
+.polaroid img{width:100%;height:min(62vh,560px);object-fit:contain;display:block;border-radius:10px;
+  background:linear-gradient(160deg,#ffe0ea,#fff0f4)}
+.polaroid.flip{animation:pageflip .55s ease}
+@keyframes pageflip{0%{transform:rotate(-1deg) rotateY(0)}50%{transform:rotate(-1deg) rotateY(72deg) scale(.97)}100%{transform:rotate(-1deg) rotateY(0)}}
+.polaroid-caption{color:var(--ink);font-family:'Dancing Script',cursive;font-size:1.8rem;padding:.55rem 0 .35rem}
+/* ---------- scratch card ---------- */
+.scratch-wrap{position:relative;width:min(640px,94vw);margin:0 auto;border-radius:22px;overflow:hidden;
+  background:linear-gradient(160deg,#fff8f3,#ffe0ea);box-shadow:0 28px 60px rgba(0,0,0,.45)}
+.scratch-secret{color:#a4133c;font-family:'Dancing Script',cursive;font-size:clamp(1.5rem,4.6vw,2.1rem);
+  line-height:1.5;padding:3.4rem 1.6rem;min-height:300px;display:flex;flex-direction:column;justify-content:center}
+#scratch{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer}
+/* ---------- scroll reveal ---------- */
+section{opacity:0;transform:translateY(36px);transition:opacity .8s ease,transform .8s ease}
+section.shown{opacity:1;transform:none}
+.hero{opacity:1;transform:none}
+
+/* ---------- hero childhood photo ---------- */
+.hero{padding-top:3.2rem}
+.hero-photo{position:relative;width:min(430px,90vw);margin-bottom:2rem;padding:10px;border-radius:26px;
+  background:linear-gradient(135deg,#ff5c8a,#f3c98b,#b565d8,#4cc9f0,#ff5c8a);background-size:300% 300%;
+  animation:rainbow 7s ease infinite;box-shadow:0 34px 74px rgba(0,0,0,.55);transform:rotate(-2deg)}
+@keyframes rainbow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.hero-photo img{width:100%;display:block;border-radius:18px;object-fit:contain;background:#fff0f4}
+.hero-photo-ribbon{position:absolute;left:50%;bottom:-20px;transform:translateX(-50%) rotate(-2deg);
+  white-space:nowrap;font-family:'Dancing Script',cursive;font-size:clamp(1.5rem,5.4vw,2rem);color:#fff;
+  padding:.35rem 1.5rem;border-radius:999px;background:linear-gradient(135deg,#ff5c8a,#c9184a);
+  box-shadow:0 14px 34px rgba(201,24,74,.55)}
+.confetti{position:absolute;width:13px;height:13px;border-radius:3px;animation:confetti-fall 3.2s ease-in-out infinite}
+.c1{left:-16px;top:12%;background:#f3c98b}.c2{right:-14px;top:22%;background:#4cc9f0;animation-delay:.5s}
+.c3{left:-10px;bottom:26%;background:#b565d8;animation-delay:1s}.c4{right:-18px;bottom:34%;background:#ff5c8a;animation-delay:1.4s}
+.c5{left:14%;top:-14px;background:#80ed99;animation-delay:.8s}.c6{right:16%;top:-12px;background:#ffd60a;animation-delay:1.8s}
+@keyframes confetti-fall{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(16px) rotate(160deg)}}
+
+/* ---------- closed album with ribbon ---------- */
+.album-stage{position:relative;width:min(680px,94vw);margin:0 auto}
+.album-stage .polaroid{width:100%}
+.album-cover{position:absolute;inset:-6px;z-index:5;border-radius:20px;cursor:pointer;overflow:hidden;
+  background:linear-gradient(150deg,#590d22,#a4133c 55%,#c9184a);
+  box-shadow:0 36px 76px rgba(0,0,0,.6);display:flex;flex-direction:column;align-items:center;justify-content:center;
+  transition:opacity .9s ease,transform .9s ease;transform-origin:left center}
+.album-cover.open{opacity:0;transform:perspective(1200px) rotateY(-88deg);pointer-events:none}
+.ribbon-v{position:absolute;top:0;bottom:0;left:50%;width:54px;transform:translateX(-50%);
+  background:linear-gradient(90deg,#ff8fab,#ff5c8a,#ff8fab);transition:transform .8s ease,opacity .8s}
+.ribbon-h{position:absolute;left:0;right:0;top:50%;height:54px;transform:translateY(-50%);
+  background:linear-gradient(180deg,#ff8fab,#ff5c8a,#ff8fab);transition:transform .8s ease,opacity .8s}
+.album-cover.untied .ribbon-v{transform:translateX(-50%) translateY(-110%);opacity:0}
+.album-cover.untied .ribbon-h{transform:translateY(-50%) translateX(110%);opacity:0}
+.bow{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;transition:.7s ease}
+.bow span{display:inline-block;width:74px;height:46px;border:9px solid #ffb3c9;border-radius:50%}
+.bow span:first-child{transform:rotate(-24deg) translateX(14px)}
+.bow span:last-of-type{transform:rotate(24deg) translateX(-14px)}
+.bow i{position:absolute;left:50%;top:50%;width:30px;height:30px;transform:translate(-50%,-50%);
+  border-radius:50%;background:#ff5c8a;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.album-cover.untied .bow{transform:translate(-50%,-160%) rotate(-30deg) scale(.6);opacity:0}
+.cover-title{position:relative;z-index:1;font-family:'Dancing Script',cursive;font-size:3rem;color:#fff;
+  margin-top:-9.5rem;text-shadow:0 4px 24px rgba(0,0,0,.45)}
+.cover-sub{position:relative;z-index:1;margin-top:8.5rem;color:#ffe0ea;font-size:.92rem;letter-spacing:.06em}
+.album-message{color:#a4133c;font-family:'Dancing Script',cursive;font-size:clamp(1.7rem,5vw,2.4rem);
+  line-height:1.55;padding:3.2rem 1.4rem;min-height:min(62vh,560px);display:flex;flex-direction:column;
+  justify-content:center;background:linear-gradient(160deg,#fff8f3,#ffe0ea);border-radius:10px}
+.album-message span{font-size:1.5rem;color:#ff5c8a;margin-top:.8rem}
+
+/* ---------- v7 soft pink & cream theme (inspired by top-starred GitHub birthday sites) ---------- */
+body{color:#4a1636;background:
+  radial-gradient(900px 620px at 12% 0%,rgba(255,182,213,.75),transparent 62%),
+  radial-gradient(820px 620px at 92% 26%,rgba(196,181,253,.55),transparent 62%),
+  radial-gradient(760px 560px at 50% 100%,rgba(255,214,224,.8),transparent 62%),
+  linear-gradient(180deg,#fff5f8,#ffe4ee 48%,#f3e8ff)}
+.aurora span:nth-child(1){background:#ffb6d5;opacity:.5}
+.aurora span:nth-child(2){background:#c4b5fd;opacity:.45}
+.aurora span:nth-child(3){background:#fde68a;opacity:.4}
+#intro{background:radial-gradient(720px 520px at 50% 40%,rgba(255,182,213,.8),transparent 66%),#fff5f8;color:#4a1636}
+.intro-hint{color:rgba(74,22,54,.6)}
+.hero-kicker,.intro-small{color:#c9184a}
+.script{color:#e75480}
+.hero-sub{color:rgba(74,22,54,.85)}
+section h2,section .section-sub,.hero-kicker,.hero-sub{text-shadow:none}
+h2{color:#5b1740}
+.section-sub{color:rgba(74,22,54,.72)}
+.scroll-cue{color:#c9184a;border-color:rgba(201,24,74,.4);background:rgba(255,255,255,.55)}
+.card{background:rgba(255,255,255,.72);border-color:rgba(231,84,128,.25);box-shadow:0 18px 40px rgba(201,24,74,.12)}
+.card p{color:rgba(74,22,54,.8)}
+.book-controls button{background:rgba(255,255,255,.8);color:#a4133c;border-color:rgba(231,84,128,.45)}
+.book-controls button:hover:not(:disabled){background:#ffd6e4}
+#page-indicator{color:rgba(74,22,54,.65)}
+.wish-msg{color:#c9184a}
+.countdown div{background:rgba(255,255,255,.75);border-color:rgba(231,84,128,.28);box-shadow:0 14px 34px rgba(201,24,74,.1)}
+.countdown b{color:#e75480}
+.countdown span{color:rgba(74,22,54,.6)}
+.envelope{background:linear-gradient(160deg,rgba(255,255,255,.9),rgba(255,214,228,.75));color:#4a1636;
+  border-color:rgba(231,84,128,.3);box-shadow:0 16px 36px rgba(201,24,74,.12)}
+footer{color:rgba(74,22,54,.55)}
+.album-cover{background:linear-gradient(150deg,#ff8fab,#ffb6d5 55%,#ffc8dd)}
+.cover-title{text-shadow:0 4px 24px rgba(164,19,60,.35)}
+.cover-sub{color:#fff}
+.jar{background:linear-gradient(165deg,rgba(255,255,255,.85),rgba(255,182,213,.5));border-color:rgba(231,84,128,.4)}
+
+/* ---------- dark room intro: drag Nehal onto the heart ---------- */
+#intro{background:radial-gradient(560px 420px at 50% 62%,rgba(255,92,138,.14),transparent 65%),#07030d;color:#fff}
+#intro.lit{background:radial-gradient(900px 700px at 50% 50%,#fff,#ffe4ee 60%,#ffb6d5);transition:background 1.1s ease}
+.dark-room{position:relative;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2rem;padding:2rem}
+.dark-hint{text-align:center;color:rgba(255,255,255,.75);font-weight:300;line-height:1.8;letter-spacing:.04em}
+#intro.lit .dark-hint{color:#a4133c}
+#drag-name{font-family:'Dancing Script',cursive;font-size:clamp(4rem,16vw,7rem);color:#ffb6d5;cursor:grab;
+  user-select:none;-webkit-user-select:none;touch-action:none;position:relative;z-index:3;
+  text-shadow:0 0 18px rgba(255,92,138,.9),0 0 55px rgba(255,92,138,.65),0 0 110px rgba(255,92,138,.4);
+  animation:namepulse 2.2s ease-in-out infinite}
+#drag-name:active{cursor:grabbing}
+@keyframes namepulse{50%{text-shadow:0 0 26px rgba(255,92,138,1),0 0 80px rgba(255,92,138,.85),0 0 150px rgba(255,92,138,.55)}}
+#heart-target{font-size:6.2rem;line-height:1;color:transparent;-webkit-text-stroke:3px rgba(255,143,171,.85);
+  text-shadow:0 0 34px rgba(255,92,138,.35);animation:beat 1.6s ease-in-out infinite;transition:.4s}
+#heart-target.hot{color:#ff5c8a;-webkit-text-stroke:3px #ff5c8a;transform:scale(1.18);
+  text-shadow:0 0 60px rgba(255,92,138,.95)}
+.dark-tap{background:none!important;box-shadow:none!important;color:rgba(255,255,255,.55)!important;
+  font-size:.85rem!important;font-weight:300!important;text-decoration:underline;margin-top:0!important}
+#intro.lit .dark-tap{color:#a4133c!important}
+
+/* ---------- smooth drag performance ---------- */
+#drag-name{will-change:transform;animation:none}
+.aurora span{filter:blur(46px)}
+
+/* ---------- intro back to soft pink ---------- */
+#intro{background:radial-gradient(720px 520px at 50% 40%,rgba(255,182,213,.85),transparent 66%),#fff5f8;color:#4a1636}
+
+/* ---------- darker background: deep plum night, soft pink accents ---------- */
+body{color:#fff0f5;background:
+  radial-gradient(900px 620px at 12% 0%,rgba(255,92,138,.34),transparent 62%),
+  radial-gradient(820px 620px at 92% 26%,rgba(139,92,246,.34),transparent 62%),
+  radial-gradient(760px 560px at 50% 100%,rgba(255,143,171,.22),transparent 62%),
+  linear-gradient(180deg,#160a24,#241033 48%,#12071e)}
+.aurora span:nth-child(1){background:#ff5c8a;opacity:.42}
+.aurora span:nth-child(2){background:#8b5cf6;opacity:.4}
+.aurora span:nth-child(3){background:#f3c98b;opacity:.26}
+#intro{background:radial-gradient(720px 520px at 50% 40%,rgba(255,92,138,.32),transparent 66%),#160a24;color:#fff0f5}
+.intro-hint{color:rgba(255,240,245,.6)}
+.hero-kicker,.intro-small{color:#f3c98b}
+.script{color:#ffb6d5}
+.hero-sub{color:rgba(255,240,245,.88)}
+h2{color:#ffe4ee}
+.section-sub{color:rgba(255,240,245,.74)}
+.scroll-cue{color:#ffb6d5;border-color:rgba(255,182,213,.45);background:rgba(255,255,255,.06)}
+.card{background:rgba(255,255,255,.07);border-color:rgba(255,182,213,.24);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.card p{color:rgba(255,240,245,.82)}
+.book-controls button{background:rgba(255,255,255,.08);color:#ffe4ee;border-color:rgba(255,182,213,.4)}
+.book-controls button:hover:not(:disabled){background:rgba(255,92,138,.28)}
+#page-indicator{color:rgba(255,240,245,.65)}
+.wish-msg{color:#ffb6d5}
+.countdown div{background:rgba(255,255,255,.07);border-color:rgba(255,182,213,.26)}
+.countdown b{color:#ffb6d5}
+.countdown span{color:rgba(255,240,245,.62)}
+.envelope{background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,92,138,.14));color:#fff0f5;
+  border-color:rgba(255,182,213,.3)}
+footer{color:rgba(255,240,245,.55)}
+.jar{background:linear-gradient(165deg,rgba(255,255,255,.16),rgba(255,92,138,.18));border-color:rgba(255,182,213,.4)}
+
+/* ---------- no white area around the hero photo ---------- */
+.hero-photo img{object-fit:cover;aspect-ratio:4/3.1;background:transparent}
+
+/* ---------- no white flash anywhere ---------- */
+#intro.lit{background:radial-gradient(720px 520px at 50% 40%,rgba(255,92,138,.4),transparent 66%),#160a24}
+
+/* ---------- hero photo back to full, uncropped ---------- */
+.hero-photo img{object-fit:contain;aspect-ratio:auto;background:#fff0f4}
+
+/* ---------- pretty shapes on the opening screen ---------- */
+.intro-deco{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.intro-card{position:relative;z-index:2}
+.d-heart{position:absolute;color:rgba(255,92,138,.5);text-shadow:0 0 22px rgba(255,92,138,.65);
+  animation:floaty 5s ease-in-out infinite}
+.h1{left:8%;top:14%;font-size:2.6rem}.h2{right:10%;top:20%;font-size:1.8rem;animation-delay:.8s}
+.h3{left:14%;bottom:16%;font-size:1.6rem;animation-delay:1.6s}.h4{right:14%;bottom:22%;font-size:3rem;animation-delay:.4s}
+.h5{left:46%;top:7%;font-size:1.4rem;animation-delay:2.2s}
+.d-star{position:absolute;color:#ffe9a8;text-shadow:0 0 16px rgba(255,233,168,.9);animation:twinkle 1.8s ease-in-out infinite alternate}
+.s1{left:22%;top:26%;font-size:1.3rem}.s2{right:24%;top:12%;font-size:1rem;animation-delay:.6s}
+.s3{left:30%;bottom:24%;font-size:1.1rem;animation-delay:1.1s}.s4{right:30%;bottom:14%;font-size:1.5rem;animation-delay:.3s}
+.d-orb{position:absolute;border-radius:50%;filter:blur(38px);opacity:.55}
+.o1{width:280px;height:280px;left:-70px;top:-60px;background:#ff5c8a}
+.o2{width:240px;height:240px;right:-60px;bottom:-50px;background:#8b5cf6}
+.o3{width:170px;height:170px;right:18%;top:-70px;background:#f3c98b;opacity:.35}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-20px) rotate(6deg)}}
+
+/* ---------- opening screen: couple photo, From Ali to Nehal ---------- */
+#intro{justify-content:flex-end;
+  background:linear-gradient(90deg,rgba(10,4,18,.08) 30%,rgba(10,4,18,.72) 78%),
+  url("assets/intro.jpg") center/cover no-repeat #160a24}
+.intro-card{text-align:right;padding:2rem clamp(1.4rem,6vw,4.5rem);max-width:640px}
+.intro-heart{color:#ff8fab}
+.from-to{font-family:'Dancing Script',cursive;font-size:clamp(3.4rem,11vw,6.2rem);line-height:1.05;color:#fff;
+  text-shadow:0 0 26px rgba(255,92,138,.85),0 6px 34px rgba(0,0,0,.65)}
+.from-to span{color:#ffb6d5}
+.intro-small{color:#ffe9a8;text-shadow:0 2px 14px rgba(0,0,0,.7)}
+.intro-hint{color:rgba(255,255,255,.85);text-shadow:0 2px 12px rgba(0,0,0,.7)}
+@media (max-width:640px){.intro-card{text-align:center;margin:0 auto}
+  #intro{background:linear-gradient(180deg,rgba(10,4,18,.25),rgba(10,4,18,.78)),url("assets/intro.jpg") center/cover no-repeat #160a24}}
+
+/* ---------- plain white From Ali to Nehal, no glow ---------- */
+.from-to{color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.45)}
+.from-to span{color:#fff}
+.intro-small{color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.intro-hint{color:rgba(255,255,255,.9);text-shadow:0 1px 8px rgba(0,0,0,.5)}
+
+/* ---------- intro photo shown whole, never zoomed ---------- */
+#intro{background:linear-gradient(90deg,rgba(10,4,18,.05) 30%,rgba(10,4,18,.66) 80%),
+  url("assets/intro.jpg") center/contain no-repeat #160a24}
+@media (max-width:640px){#intro{background:linear-gradient(180deg,rgba(10,4,18,.18),rgba(10,4,18,.72)),
+  url("assets/intro.jpg") center/contain no-repeat #160a24}}
+
+/* ---------- opening photo album: 5 full photos ---------- */
+#intro{background:#160a24}
+.intro-slides{position:absolute;inset:0}
+.intro-slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
+  opacity:0;transition:opacity .8s ease;background:#160a24}
+.intro-slides img.active{opacity:1}
+.intro-slides::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(10,4,18,.05) 30%,rgba(10,4,18,.66) 82%)}
+.intro-nav{position:absolute;left:50%;bottom:1.4rem;transform:translateX(-50%);z-index:4;
+  display:flex;align-items:center;gap:.9rem}
+.intro-nav button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.55);
+  background:rgba(10,4,18,.45);color:#fff;font-size:1.1rem;cursor:pointer;backdrop-filter:blur(4px)}
+#intro-dots{display:flex;gap:.45rem}
+#intro-dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.45)}
+#intro-dots i.active{background:#fff}
+
+/* ---------- opening album page: white-framed photos on one page ---------- */
+#intro{justify-content:center;background:radial-gradient(820px 620px at 50% 38%,rgba(255,92,138,.28),transparent 66%),#160a24}
+.intro-collage{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1.1rem;padding:4.6rem clamp(1rem,5vw,4rem) 9.5rem;align-content:center}
+.intro-collage img{position:relative;inset:auto;width:100%;height:min(34vh,320px);object-fit:cover;
+  opacity:1;background:#fff;padding:10px 10px 34px;border-radius:8px;
+  box-shadow:0 22px 48px rgba(0,0,0,.55)}
+.intro-collage img:nth-child(1){transform:rotate(-3deg)}
+.intro-collage img:nth-child(2){transform:rotate(2deg) translateY(14px)}
+.intro-collage img:nth-child(3){transform:rotate(-2deg)}
+.intro-collage img:nth-child(4){transform:rotate(3deg);grid-column:1/2;margin-left:55%}
+.intro-collage img:nth-child(5){transform:rotate(-3deg) translateY(12px)}
+.intro-card{position:absolute;right:0;bottom:0;text-align:right}
+@media (max-width:640px){.intro-collage{grid-template-columns:repeat(2,1fr);padding-top:3.4rem;padding-bottom:11rem}
+  .intro-collage img{height:24vh}.intro-collage img:nth-child(4){margin-left:0}
+  .intro-collage img:nth-child(5){grid-column:1/3;width:56%;margin:0 auto}}
+
+/* ---------- opening text centered ---------- */
+.intro-card{left:0;right:0;text-align:center;margin:0 auto}
+
+/* ---------- bottom two photos: one left, one right ---------- */
+.intro-collage img:nth-child(4){grid-column:1/2;margin-left:0;justify-self:start;width:92%}
+.intro-collage img:nth-child(5){grid-column:3/4;justify-self:end;width:92%}
+@media (max-width:640px){
+  .intro-collage img:nth-child(4){grid-column:1/2;width:100%}
+  .intro-collage img:nth-child(5){grid-column:2/3;width:100%;margin:0}
+}
+
+/* ---------- opening photos whole, never cropped ---------- */
+.intro-collage img{object-fit:contain;height:min(36vh,340px)}
+@media (max-width:640px){.intro-collage img{height:25vh}}
+
+/* ---------- cropped on the main subject, little white ---------- */
+.intro-collage img{object-fit:cover;padding:7px 7px 24px}
+.intro-collage img:nth-child(1){object-position:32% 50%}
+.intro-collage img:nth-child(2){object-position:50% 68%}
+.intro-collage img:nth-child(3){object-position:50% 38%}
+.intro-collage img:nth-child(4){object-position:55% 42%}
+.intro-collage img:nth-child(5){object-position:55% 60%}
+
+/* ---------- Oranienbaum type ---------- */
+.from-to,h1,h2{font-family:'Oranienbaum',serif;letter-spacing:.02em}
+
+/* ---------- prize wheel & timeline ---------- */
+.wheel-wrap{position:relative;width:min(360px,86vw);margin:1rem auto 0}
+.wheel{width:100%;aspect-ratio:1;border-radius:50%;border:10px solid #fff;
+  box-shadow:0 28px 60px rgba(0,0,0,.5);transition:transform 4.6s cubic-bezier(.12,.8,.08,1);
+  background:conic-gradient(#ff8fab 0 60deg,#ffb6d5 60deg 120deg,#c4b5fd 120deg 180deg,
+  #f3c98b 180deg 240deg,#ff7096 240deg 300deg,#a5d8ff 300deg 360deg)}
+.wheel-pointer{position:absolute;left:50%;top:-14px;transform:translateX(-50%);z-index:2;
+  border-left:16px solid transparent;border-right:16px solid transparent;border-top:28px solid #fff;
+  filter:drop-shadow(0 4px 8px rgba(0,0,0,.4))}
+.wheel-btn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:92px;height:92px;
+  border-radius:50%;border:none;cursor:pointer;background:#fff;color:#c9184a;font-family:inherit;
+  font-weight:600;font-size:1.05rem;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.timeline{max-width:640px;margin:2rem auto 0;text-align:left;position:relative;padding-left:2.2rem}
+.timeline::before{content:'';position:absolute;left:13px;top:6px;bottom:6px;width:3px;border-radius:3px;
+  background:linear-gradient(180deg,#ff8fab,#c4b5fd,#f3c98b)}
+.t-item{position:relative;padding:0 0 1.9rem}
+.t-item span{position:absolute;left:-2.2rem;top:0;width:29px;height:29px;border-radius:50%;
+  background:#ff5c8a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:.8rem;
+  box-shadow:0 0 0 5px rgba(255,92,138,.22)}
+.t-item h3{font-family:'Oranienbaum',serif;font-size:1.45rem;color:#ffe4ee}
+.t-item p{font-weight:300;color:rgba(255,240,245,.78);line-height:1.65;margin-top:.25rem}
+
+/* ---------- six opening photos: 3 + 3 ---------- */
+.intro-collage img:nth-child(4){grid-column:1/2;justify-self:auto;width:100%}
+.intro-collage img:nth-child(5){grid-column:2/3;justify-self:auto;width:100%}
+.intro-collage img:nth-child(6){grid-column:3/4;transform:rotate(2deg);object-position:50% 30%}
+@media (max-width:640px){.intro-collage img:nth-child(5){grid-column:1/2}
+  .intro-collage img:nth-child(6){grid-column:2/3}}
+
+/* ---------- back to five opening photos ---------- */
+.intro-collage img:nth-child(4){grid-column:1/2;justify-self:start;width:92%}
+.intro-collage img:nth-child(5){grid-column:3/4;justify-self:end;width:92%}
+@media (max-width:640px){.intro-collage img:nth-child(4){grid-column:1/2;width:100%}
+  .intro-collage img:nth-child(5){grid-column:2/3;width:100%}}
+
+/* ---------- her photo faint behind the love letter ---------- */
+.letter-section{position:relative;overflow:hidden;border-radius:28px;
+  background:url("assets/letter-bg.jpg") center 28%/cover no-repeat}
+.letter-section::before{content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(22,10,36,.86),rgba(22,10,36,.78))}
+.letter-section>*{position:relative;z-index:1}
+
+/* ---------- letter photo a bit clearer ---------- */
+.letter-section::before{background:linear-gradient(180deg,rgba(22,10,36,.68),rgba(22,10,36,.6))}
+
+/* ---------- her photo faint behind the love letter (fixed) ---------- */
+.letter{position:relative;overflow:hidden;border-radius:28px;
+  background:url("assets/letter-bg.jpg") center 25%/cover no-repeat}
+.letter::before{content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(22,10,36,.72),rgba(22,10,36,.64))}
+.letter>*{position:relative;z-index:1}
+
+/* ---------- letter photo clearer, smile visible ---------- */
+.letter{background-position:center 18%}
+.letter::before{background:linear-gradient(180deg,rgba(22,10,36,.42),rgba(22,10,36,.55))}
+.letter-card{background:rgba(22,10,36,.45);backdrop-filter:blur(2px)}
+
+/* ---------- letter text white over her photo ---------- */
+.letter,.letter h2,.letter p,.letter .sign{color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.55)}
+
+/* ---------- letter photo further back ---------- */
+.letter{background-size:62% auto;background-position:center 12%;background-color:#160a24}
+@media (max-width:640px){.letter{background-size:88% auto}}
+
+/* ---------- letter in Oranienbaum ---------- */
+.letter,.letter p,.letter .sign{font-family:'Oranienbaum',serif;font-size:1.28rem;line-height:1.75;letter-spacing:.015em}
+
+/* ---------- whole site in Oranienbaum ---------- */
+body,button,input,textarea{font-family:'Oranienbaum',serif;letter-spacing:.015em}
+.script{font-family:'Oranienbaum',serif}
+
+/* ---------- album page: photo one side, words the other ---------- */
+.polaroid{display:grid;grid-template-columns:57% 43%;align-items:stretch;gap:0;padding:14px;
+  width:min(820px,96vw)}
+.polaroid img{height:min(60vh,540px);border-radius:10px 0 0 10px}
+.polaroid-caption{display:flex;align-items:center;justify-content:center;text-align:center;
+  font-family:'Oranienbaum',serif;font-size:clamp(1.5rem,4vw,2.3rem);line-height:1.45;color:#5b2140;
+  padding:1.4rem 1.2rem;background:linear-gradient(160deg,#fff7fa,#ffe9f1);border-radius:0 10px 10px 0}
+.album-message{grid-column:1/3}
+@media (max-width:640px){.polaroid{grid-template-columns:54% 46%}
+  .polaroid-caption{font-size:1.25rem;padding:.9rem .7rem}}
+
+/* ---------- moon & space background ---------- */
+body{background:radial-gradient(1000px 700px at 85% -10%,rgba(139,92,246,.35),transparent 60%),
+  radial-gradient(800px 600px at 8% 30%,rgba(56,89,199,.28),transparent 62%),
+  linear-gradient(180deg,#050816,#0b1030 45%,#160a2e)}
+.sky{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.stars i{position:absolute;border-radius:50%;background:#fff;animation:twinkle 2.4s ease-in-out infinite alternate}
+.moon{position:absolute;top:5vh;right:6vw;width:92px;height:92px;border-radius:50%;
+  background:transparent;box-shadow:26px 12px 0 0 #fdf6d8;transform:rotate(-18deg);
+  filter:drop-shadow(0 0 26px rgba(253,246,216,.55))}
+.shooting{position:absolute;width:130px;height:2px;border-radius:2px;opacity:0;
+  background:linear-gradient(90deg,#fff,transparent);transform:rotate(-32deg)}
+.s-a{top:16%;left:62%;animation:shoot 7s linear infinite}
+.s-b{top:38%;left:78%;animation:shoot 11s linear infinite 3.5s}
+@keyframes shoot{0%,72%{opacity:0;transform:translate(0,0) rotate(-32deg)}
+  76%{opacity:1}84%,100%{opacity:0;transform:translate(-46vw,26vh) rotate(-32deg)}}
+main,section,footer{position:relative;z-index:1}
+#intro{background:radial-gradient(820px 620px at 50% 38%,rgba(139,92,246,.3),transparent 66%),#050816}
+
+/* ---------- prettier space: nebula, milky way, glowing moon ---------- */
+body{background:
+  radial-gradient(900px 640px at 88% -8%,rgba(255,92,138,.30),transparent 60%),
+  radial-gradient(860px 640px at 6% 22%,rgba(99,102,241,.34),transparent 62%),
+  radial-gradient(760px 560px at 55% 88%,rgba(168,85,247,.26),transparent 62%),
+  linear-gradient(180deg,#04061a,#0a0f33 48%,#1a0b33)}
+.sky::before{content:'';position:absolute;inset:-20%;
+  background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.10) 47%,rgba(255,182,213,.14) 52%,transparent 63%);
+  filter:blur(26px);transform:rotate(-4deg)}
+.moon{width:118px;height:118px;box-shadow:34px 14px 0 0 #fff7dd;
+  filter:drop-shadow(0 0 42px rgba(255,247,221,.75))}
+.stars i{box-shadow:0 0 7px rgba(255,255,255,.85)}
+#intro{background:radial-gradient(860px 640px at 82% 8%,rgba(255,92,138,.30),transparent 62%),
+  radial-gradient(760px 560px at 10% 88%,rgba(99,102,241,.32),transparent 62%),#04061a}
+
+/* ---------- sky above everything, below nothing ---------- */
+.sky{z-index:11}
